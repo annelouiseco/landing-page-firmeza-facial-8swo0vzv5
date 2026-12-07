@@ -76,18 +76,23 @@ export function Hero() {
             </p>
           </div>
 
-          {/* Coluna Visual: Card e Espaço para Vídeo */}
+          {/* Coluna Visual: Vídeo Oficial (Short vertical) + Card */}
           <div className="lg:col-span-5 space-y-4">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Vídeo da Renata com reprodução automática (mudo, em loop) */}
-              <div className="relative w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-900 shadow-xl aspect-video">
-                <iframe
-                  src="https://www.youtube.com/embed/dnMaeXlg9zo?autoplay=1&mute=1&loop=1&playlist=dnMaeXlg9zo&rel=0&modestbranding=1"
-                  title="Ritual de Aplicação & Efeito Tensor — vídeo da Renata"
-                  className="absolute inset-0 h-full w-full"
-                  allow="autoplay; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                />
+              {/* Bloco "Vídeo Oficial": Short da Renata em formato vertical 9:16, autoplay mudo em loop */}
+              <div className="mx-auto w-full max-w-[300px]">
+                <p className="mb-3 text-center text-xs font-semibold uppercase tracking-widest text-stone-400">
+                  Vídeo Oficial
+                </p>
+                <div className="relative mx-auto w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-900 shadow-xl aspect-[9/16]">
+                  <iframe
+                    src="https://www.youtube.com/embed/dnMaeXlg9zo?autoplay=1&mute=1&loop=1&playlist=dnMaeXlg9zo&rel=0&modestbranding=1&playsinline=1"
+                    title="Ritual de Aplicação & Efeito Tensor — vídeo da Renata"
+                    className="absolute inset-0 h-full w-full"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
               </div>
 
               {/* Card de destaque sobre o Stick */}
