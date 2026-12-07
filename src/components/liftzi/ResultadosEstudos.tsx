@@ -1,6 +1,6 @@
 import { Star, CheckCircle, ShieldCheck, Quote } from 'lucide-react'
-import fotoMarta from '@/assets/marta-b-a1278.png'
-import fotoRafaela from '@/assets/rafaela-a4dfe.png'
+import printMarta from '@/assets/marta-b-591db.png'
+import printRafaela from '@/assets/rafaela-0958d.png'
 import printSandra from '@/assets/sandra-ribeiro-d6971.png'
 import printThaiany from '@/assets/thaiany-felicio-e1110.png'
 
@@ -10,13 +10,11 @@ const CITACAO = {
   autoria: 'Anne Baseggio, farmacêutica LIFTZI',
 }
 
-// `foto` é o print do WhatsApp da depoente; o avatar mostra só a foto de perfil recortada do print.
 const DEPOIMENTOS: Array<{
   iniciais: string
   nome: string
   detalhe: string
   avatarClasses: string
-  foto?: string
   /** Print de WhatsApp enviado pela própria depoente — exibido como prova visual do relato. */
   print?: string
   texto: string
@@ -26,7 +24,7 @@ const DEPOIMENTOS: Array<{
     nome: 'Marta B.',
     detalhe: 'Fase Consolidação · uso há 45 dias',
     avatarClasses: 'bg-emerald-100 text-emerald-800',
-    foto: fotoMarta,
+    print: printMarta,
     texto:
       '"Depois que perdi 12kg, fiquei muito incomodada com a papada e a bochecha \'caída\'. O stick virou meu vício de manhã e de noite. O contorno voltou a ficar desenhado, parece mágica mas é pura consistência!"',
   },
@@ -35,7 +33,7 @@ const DEPOIMENTOS: Array<{
     nome: 'Rafaela F.',
     detalhe: 'Fase Alerta · uso há 60 dias',
     avatarClasses: 'bg-amber-100 text-amber-800',
-    foto: fotoRafaela,
+    print: printRafaela,
     texto:
       '"Estava quase marcando bioestimulador de colágeno injetável porque morria de medo de agulha. Decidi dar uma chance ao kit 2 sticks da Liftzi. Minha dermatologista elogiou a densidade da minha pele no retorno."',
   },
@@ -154,23 +152,11 @@ export function ResultadosEstudos() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    {d.foto ? (
-                      // Recorte da foto de perfil no topo do print de WhatsApp (zoom e posição ajustáveis)
-                      <div className="relative h-8 w-8 flex-shrink-0 overflow-hidden rounded-full bg-stone-100">
-                        <img
-                          src={d.foto}
-                          alt={`Foto de perfil de ${d.nome}`}
-                          className="absolute max-w-none"
-                          style={{ width: '1060%', left: '-79%', top: '-13%' }}
-                        />
-                      </div>
-                    ) : (
-                      <div
-                        className={`h-8 w-8 rounded-full font-bold text-xs flex items-center justify-center ${d.avatarClasses}`}
-                      >
-                        {d.iniciais}
-                      </div>
-                    )}
+                    <div
+                      className={`h-8 w-8 rounded-full font-bold text-xs flex items-center justify-center ${d.avatarClasses}`}
+                    >
+                      {d.iniciais}
+                    </div>
                     <div>
                       <p className="text-xs font-bold text-stone-900">{d.nome}</p>
                       <p className="text-[10px] text-stone-400">{d.detalhe}</p>

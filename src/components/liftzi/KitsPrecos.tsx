@@ -1,5 +1,6 @@
 import { Check, Sparkles, Truck, ShieldCheck } from 'lucide-react'
 import fotoKit1 from '@/assets/kit-1-b69be.png'
+import fotoKit2 from '@/assets/kit-2-62419.png'
 
 interface KitOption {
   id: string
@@ -85,6 +86,7 @@ const KITS: KitOption[] = [
     economia: 'Economia de R$ 60,00',
     recomendadoFase: 'Ideal para Fases 2 e 3 (Alerta e Consolidação)',
     checkoutUrl: 'https://pay.b4you.com.br/7TpDNN3apn/3Steps',
+    foto: fotoKit2,
   },
   {
     id: 'kit-3',
