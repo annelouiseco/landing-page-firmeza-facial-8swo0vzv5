@@ -1,5 +1,4 @@
-import { Check, MessageCircle, Sparkles, Truck, ShieldCheck } from 'lucide-react'
-import { getWhatsAppUrl } from '@/lib/constants'
+import { Check, Sparkles, Truck, ShieldCheck } from 'lucide-react'
 
 interface KitOption {
   id: string
@@ -14,7 +13,7 @@ interface KitOption {
   economia?: string
   recomendadoFase: string
   isPopular?: boolean
-  mensagemWhatsApp: string
+  checkoutUrl: string
 }
 
 const KITS: KitOption[] = [
@@ -28,8 +27,7 @@ const KITS: KitOption[] = [
     parcelas: '5x de R$ 39,40 sem juros',
     precoPorUnidade: 'R$ 197,00 / unidade',
     recomendadoFase: 'Ideal para Fase 1 (Prevenção) ou para conhecer a fórmula',
-    mensagemWhatsApp:
-      'Olá! Gostaria de pedir o Kit Essencial de 1 Stick LIFTZI Firmeza por R$ 197,00 à vista ou 5x sem juros.',
+    checkoutUrl: 'https://pay.b4you.com.br/gf93pdDk3J/3Steps',
   },
   {
     id: 'kit-2',
@@ -44,8 +42,7 @@ const KITS: KitOption[] = [
     precoPorUnidade: 'R$ 167,00 / unidade',
     economia: 'Economia de R$ 60,00',
     recomendadoFase: 'Ideal para Fases 2 e 3 (Alerta e Consolidação)',
-    mensagemWhatsApp:
-      'Olá! Gostaria de pedir o Kit 2 Sticks LIFTZI Firmeza (Mais Pedido) por R$ 334,00 com Frete Grátis.',
+    checkoutUrl: 'https://pay.b4you.com.br/7TpDNN3apn/3Steps',
   },
   {
     id: 'kit-3',
@@ -59,8 +56,7 @@ const KITS: KitOption[] = [
     precoPorUnidade: 'R$ 150,00 / unidade',
     economia: 'Economia de R$ 141,00',
     recomendadoFase: 'Essencial para Fases 3 e 4 (Consolidação e Transformação)',
-    mensagemWhatsApp:
-      'Olá! Gostaria de pedir o Kit 3 Sticks LIFTZI Firmeza (Melhor Custo-Benefício) por R$ 450,00 com Frete Grátis.',
+    checkoutUrl: 'https://pay.b4you.com.br/7mTS6jVG2R/3Steps',
   },
 ]
 
@@ -76,8 +72,7 @@ export function KitsPrecos() {
             Escolha o ritual de firmeza que acompanha a sua fase
           </h2>
           <p className="text-stone-600 text-sm sm:text-base">
-            Cada stick rende 30 dias de aplicação completa (manhã e noite). Garanta condições
-            especiais direto pelo WhatsApp com suporte individual.
+            Cada stick rende 30 dias de aplicação completa (manhã e noite).
           </p>
         </div>
 
@@ -148,17 +143,13 @@ export function KitsPrecos() {
                     <Check className="h-4 w-4 text-emerald-600 flex-shrink-0" />
                     <span>Garantia de satisfação de 30 dias</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-600 flex-shrink-0" />
-                    <span>Acompanhamento direto pelo WhatsApp</span>
-                  </div>
                 </div>
               </div>
 
-              {/* Botão de Compra no WhatsApp */}
+              {/* Botão de Compra (checkout) */}
               <div className="mt-8 pt-4 border-t border-stone-100 space-y-2">
                 <a
-                  href={getWhatsAppUrl(kit.mensagemWhatsApp)}
+                  href={kit.checkoutUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-4 text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 ${
@@ -167,8 +158,7 @@ export function KitsPrecos() {
                       : 'bg-stone-900 text-white hover:bg-stone-800 focus-visible:ring-stone-900 shadow-stone-900/10'
                   }`}
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Pedir no WhatsApp</span>
+                  <span>Comprar agora</span>
                 </a>
 
                 <p className="text-[10px] text-center text-stone-400">

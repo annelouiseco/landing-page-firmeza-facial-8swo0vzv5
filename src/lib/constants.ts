@@ -5,8 +5,8 @@
 export const LIFTZI_CONFIG = {
   brandName: 'LIFTZI',
   tagline: 'O ritual de alta precisão para a firmeza do rosto',
-  whatsappNumber: '5515981592249', // formato internacional sem caracteres especiais
-  whatsappDisplay: '(15) 98159-2249',
+  whatsappNumber: '5511981050391', // formato internacional sem caracteres especiais
+  whatsappDisplay: '(11) 98105-0391',
   supportEmail: 'sac@annelouisecosmeticos.com.br',
   supportHours: 'Segunda a sexta, das 9h às 12h e das 14h às 17h',
   instagram: 'https://www.instagram.com/useliftzi',

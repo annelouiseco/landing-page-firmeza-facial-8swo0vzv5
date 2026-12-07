@@ -1,5 +1,7 @@
-import { Check, Info, ArrowRight } from 'lucide-react'
+import { Check, Info } from 'lucide-react'
 import { VideoPlaceholder } from './VideoPlaceholder'
+import fotoPrevencao from '@/assets/25-0aab0.png'
+import fotoAlerta from '@/assets/35-2fdf5.png'
 
 interface FaseInfo {
   id: string
@@ -10,6 +12,7 @@ interface FaseInfo {
   indicadores: string[]
   acaoRecomendada: string
   tempoEstimado: string
+  foto?: string
   fotoPlaceholderDesc: string
   avatarSeed: number
 }
@@ -31,6 +34,7 @@ const FASES: FaseInfo[] = [
     acaoRecomendada:
       '1 aplicação diária pela manhã para blindar o colágeno e manter a tração dérmica ativa.',
     tempoEstimado: 'Efeito tensor imediato + proteção de longo prazo',
+    foto: fotoPrevencao,
     fotoPlaceholderDesc:
       'Pele com contorno preservado, tônus levemente reduzido — foco em prevenção ativa',
     avatarSeed: 142,
@@ -51,8 +55,8 @@ const FASES: FaseInfo[] = [
     acaoRecomendada:
       'Uso 2x ao dia (manhã e noite). Movimentos ascendentes com o stick para reposicionamento visual.',
     tempoEstimado: 'Mudança visível de definição entre 14 e 21 dias',
-    fotoPlaceholderDesc:
-      'Fase Alerta (Referência Foto 2): Flacidez moderada no contorno mandibular e maçãs',
+    foto: fotoAlerta,
+    fotoPlaceholderDesc: 'Fase Alerta (Referência Foto 2): Flacidez moderada no contorno e maçãs',
     avatarSeed: 218,
   },
   {
@@ -107,7 +111,7 @@ export function SecaoFases() {
             Diagnóstico Editorial LIFTZI
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-stone-900 leading-tight">
-            As 4 Fases da Firmeza Facial: Em qual delas está o seu rosto hoje?
+            As 4 Fases da Flacidez Facial: Em qual delas está o seu rosto hoje?
           </h2>
           <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
             A perda de firmeza não acontece da noite para o dia. Identificar a fase exata da sua
@@ -127,7 +131,10 @@ export function SecaoFases() {
                 {/* Imagem de Referência Fotográfica de Antes / Depois */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100 border border-stone-200/70">
                   <img
-                    src={`https://img.usecurling.com/ppl/medium?gender=female&seed=${fase.avatarSeed}`}
+                    src={
+                      fase.foto ??
+                      `https://img.usecurling.com/ppl/medium?gender=female&seed=${fase.avatarSeed}`
+                    }
                     alt={`Referência da ${fase.nome} - perfil facial`}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     width={400}
@@ -185,24 +192,16 @@ export function SecaoFases() {
                     ⏱ {fase.tempoEstimado}
                   </span>
                 </div>
-
-                <a
-                  href="#diagnostico"
-                  className="w-full inline-flex items-center justify-center gap-1.5 text-xs font-bold text-stone-900 hover:text-amber-800 transition-colors pt-1"
-                >
-                  <span>Identifico essa fase</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Espaço de Vídeo Editorial comparativo das 4 fases */}
+        {/* Espaço reservado para vídeo da Renata */}
         <div className="mt-12 max-w-3xl mx-auto">
           <VideoPlaceholder
-            title="Comparativo em Vídeo: Como identificar sua fase no espelho"
-            subtitle="Guia prático de autoavaliação da perda de densidade dérmica"
+            title="Vídeo da Renata em breve"
+            subtitle="Espaço reservado para vídeo"
             aspectRatio="video"
           />
         </div>
@@ -212,8 +211,8 @@ export function SecaoFases() {
           <Info className="h-5 w-5 text-amber-700 flex-shrink-0" />
           <p className="text-xs sm:text-sm text-amber-900 text-left">
             <strong className="font-semibold">Importante:</strong> Muitas mulheres transitam da fase
-            Alerta para a Consolidação rapidamente se não intervirem com bioestimulação tópica.
-            Quanto mais cedo o ritual começar, mais rápida é a resposta de firmeza.
+            Alerta para a Consolidação rapidamente se não intervirem com o ritual correto. Quanto
+            mais cedo o ritual começar, mais rápida é a resposta de firmeza.
           </p>
         </div>
       </div>

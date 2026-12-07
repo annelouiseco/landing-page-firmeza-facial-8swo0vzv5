@@ -1,4 +1,4 @@
-import { MessageCircle, ShieldCheck } from 'lucide-react'
+import { MessageCircle, ShieldCheck, Tag } from 'lucide-react'
 import { getWhatsAppUrl } from '@/lib/constants'
 
 export function Navbar() {
@@ -6,14 +6,32 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-stone-200/80 bg-stone-50/90 backdrop-blur-md transition-all">
       {/* Barra superior de anúncio estilo LIFTZI */}
       <div className="bg-stone-900 text-stone-100 py-1.5 px-4 text-xs font-medium tracking-wide">
-        <div className="container mx-auto flex items-center justify-between text-[11px] sm:text-xs">
+        <div className="container mx-auto flex flex-col items-center justify-between text-[11px] sm:text-xs gap-0.5 sm:flex-row">
           <span className="flex items-center gap-1.5 truncate">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
             Condição exclusiva para o primeiro ritual LIFTZI de Firmeza
           </span>
-          <span className="hidden md:inline-flex items-center gap-2 text-stone-300">
+          <span className="inline-flex items-center gap-2 text-stone-300">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-            Garantia Incondicional de 30 Dias
+            Garantia de 30 Dias
+          </span>
+        </div>
+      </div>
+
+      {/* Linha do cupom Firmeza — destaque em cor própria, abaixo da condição exclusiva */}
+      <div
+        className="bg-amber-300 text-amber-950 py-1.5 px-4 text-xs font-bold tracking-wide"
+        role="note"
+        aria-label="Cupom FIRMEZA: 10% de desconto na primeira compra"
+      >
+        <div className="container mx-auto flex items-center justify-center gap-1.5 flex-wrap">
+          <Tag className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>
+            CUPOM{' '}
+            <span className="font-black underline decoration-amber-700/70 underline-offset-2">
+              FIRMEZA
+            </span>{' '}
+            · 10% de desconto na primeira compra
           </span>
         </div>
       </div>
@@ -45,9 +63,6 @@ export function Navbar() {
           <a href="#kits" className="hover:text-stone-900 transition-colors">
             Kits & Preços
           </a>
-          <a href="#diagnostico" className="hover:text-stone-900 transition-colors text-amber-800">
-            Diagnóstico
-          </a>
         </div>
 
         {/* Botão de ação rápida WhatsApp */}
@@ -65,6 +80,18 @@ export function Navbar() {
           </a>
         </div>
       </nav>
+
+      {/* Linha do cupom Firmeza — destaque em cor própria */}
+      <div className="bg-amber-300/90 text-amber-950 py-1.5 px-4 text-xs font-bold tracking-wide text-center">
+        <div className="container mx-auto flex items-center justify-center gap-1.5 flex-wrap">
+          <Tag className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>
+            CUPOM{' '}
+            <span className="underline decoration-amber-700/60 underline-offset-2">FIRMEZA</span>:
+            10% de desconto na sua primeira compra
+          </span>
+        </div>
+      </div>
     </header>
   )
 }

@@ -4,7 +4,6 @@ import { PorQueMuda } from '@/components/liftzi/PorQueMuda'
 import { SecaoFases } from '@/components/liftzi/SecaoFases'
 import { ResultadosEstudos } from '@/components/liftzi/ResultadosEstudos'
 import { KitsPrecos } from '@/components/liftzi/KitsPrecos'
-import { FormularioInteressadas } from '@/components/liftzi/FormularioInteressadas'
 import { FaqSection } from '@/components/liftzi/FaqSection'
 import { Footer } from '@/components/liftzi/Footer'
 import { WhatsAppFloatButton } from '@/components/liftzi/WhatsAppFloatButton'
@@ -18,7 +17,6 @@ export default function Index() {
       <SecaoFases />
       <ResultadosEstudos />
       <KitsPrecos />
-      <FormularioInteressadas />
       <FaqSection />
       <Footer />
       <WhatsAppFloatButton />

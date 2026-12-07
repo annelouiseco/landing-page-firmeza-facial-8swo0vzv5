@@ -1,5 +1,4 @@
-import { ArrowRight, Sparkles, CheckCircle2, MessageCircle } from 'lucide-react'
-import { getWhatsAppUrl } from '@/lib/constants'
+import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react'
 import { VideoPlaceholder } from './VideoPlaceholder'
 
 export function Hero() {
@@ -33,8 +32,8 @@ export function Hero() {
 
             {/* Subcopy persuasiva de desejo imediato */}
             <p className="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl">
-              Quando a pele perde a densidade e o contorno mandibular começa a ceder, um creme
-              hidratante comum não é suficiente. O ritual{' '}
+              Quando a pele perde a densidade e o contorno começa a ceder, um creme hidratante comum
+              não é suficiente. O ritual{' '}
               <strong className="text-stone-900 font-semibold">LIFTZI Firmeza</strong> combina
               efeito lifting imediato com regeneração celular profunda — sem agulhas, sem dor e sem
               sair de casa.
@@ -60,7 +59,7 @@ export function Hero() {
               </div>
             </div>
 
-            {/* CTAs principais */}
+            {/* CTA principal */}
             <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <a
                 href="#kits"
@@ -69,24 +68,12 @@ export function Hero() {
                 <span>Quero meu ritual de firmeza</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
-
-              <a
-                href={getWhatsAppUrl(
-                  'Olá! Quero atendimento personalizado sobre o ritual de firmeza LIFTZI.',
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-700 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Comprar pelo WhatsApp</span>
-              </a>
             </div>
 
             {/* Faixa de urgência / garantia */}
             <p className="text-xs text-stone-500 flex items-center gap-2">
               <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
-              Experimente com 30 dias de garantia incondicional ou seu investimento de volta.
+              Experimente com 30 dias de garantia ou seu investimento de volta.
             </p>
           </div>
 

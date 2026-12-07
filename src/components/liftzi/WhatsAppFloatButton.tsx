@@ -14,9 +14,7 @@ export function WhatsAppFloatButton() {
         className="group flex items-center gap-2 rounded-full bg-emerald-600 p-3.5 sm:px-5 sm:py-3.5 text-white shadow-2xl hover:bg-emerald-700 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 hover:shadow-emerald-600/30"
       >
         <MessageCircle className="h-6 w-6 text-white" aria-hidden="true" />
-        <span className="hidden sm:inline font-bold text-sm tracking-wide">
-          Dúvidas no WhatsApp
-        </span>
+        <span className="hidden sm:inline font-bold text-sm tracking-wide">Dúvidas</span>
       </a>
     </aside>
   )

@@ -34,8 +34,8 @@ export function PorQueMuda() {
               <h3 className="text-lg font-bold text-white">Queda de 1% a 2% de colágeno ao ano</h3>
               <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
                 Após os 40, a produção endógena dos fibroblastos desacelera drasticamente. A camada
-                dérmica afina, os coxins de gordura malar descem e o contorno mandibular perde sua
-                linha nítida.
+                dérmica afina, os coxins de gordura malar descem e o contorno perde sua linha
+                nítida.
               </p>
             </div>
             <div className="mt-4 pt-4 border-t border-stone-700/60 text-xs text-amber-200/90 font-medium flex items-center gap-1.5">
@@ -86,16 +86,16 @@ export function PorQueMuda() {
         </div>
 
         {/* Citação de autoridade / farmacêutica */}
-        <div className="mt-10 rounded-xl bg-stone-800/40 border border-stone-800 p-6 text-center max-w-2xl mx-auto">
-          <p className="text-sm italic text-stone-300">
-            "A flacidez após os 40 e a flacidez pós-emagrecimento têm a mesma origem: perda de
-            ancoragem. O segredo não é esticar com química agressiva, mas devolver a capacidade de
-            sustentação tecidual com ativos biomiméticos."
-          </p>
-          <p className="mt-2 text-xs font-semibold text-amber-300 tracking-wider uppercase">
-            — Desenvolvimento Dermocosmético LIFTZI
-          </p>
-        </div>
+        <figure className="mt-10 rounded-xl bg-stone-800/40 border border-stone-800 p-6 text-center max-w-2xl mx-auto">
+          <blockquote className="text-sm italic text-stone-300">
+            “A flacidez após os 40 e a flacidez pós-emagrecimento têm origem parecida: perda de
+            ancoragem. O segredo não é esticar com química agressiva e invasiva, mas devolver a
+            capacidade de sustentação tecidual com ativos biomiméticos.”
+          </blockquote>
+          <figcaption className="mt-2 text-xs font-semibold text-amber-300 tracking-wider uppercase">
+            — Anne Baseggio, farmacêutica LIFTZI
+          </figcaption>
+        </figure>
       </div>
     </section>
   )

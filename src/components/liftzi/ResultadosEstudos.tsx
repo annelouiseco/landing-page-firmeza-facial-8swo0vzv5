@@ -1,4 +1,45 @@
-import { Star, CheckCircle, ShieldCheck } from 'lucide-react'
+import { Star, CheckCircle, ShieldCheck, Quote } from 'lucide-react'
+
+const CITACAO = {
+  texto:
+    'A flacidez após os 40 e a flacidez pós-emagrecimento têm origem parecida: perda de ancoragem. O segredo não é esticar com química agressiva e invasiva, mas devolver a capacidade de sustentação tecidual com ativos biomiméticos.',
+  autoria: 'Anne Baseggio, farmacêutica LIFTZI',
+}
+
+const DEPOIMENTOS = [
+  {
+    iniciais: 'MB',
+    nome: 'Marta B.',
+    detalhe: 'Fase Alerta · uso há 45 dias',
+    avatarClasses: 'bg-emerald-100 text-emerald-800',
+    texto:
+      '"Depois que perdi 12kg, fiquei muito incomodada com a papada e a bochecha \'caída\'. O stick virou meu vício de manhã e de noite. O contorno voltou a ficar desenhado, parece mágica mas é pura consistência!"',
+  },
+  {
+    iniciais: 'RF',
+    nome: 'Rafaela F.',
+    detalhe: 'Fase Consolidação · uso há 60 dias',
+    avatarClasses: 'bg-amber-100 text-amber-800',
+    texto:
+      '"Estava quase marcando bioestimulador de colágeno injetável porque morria de medo de agulha. Decidi dar uma chance ao kit 2 sticks da Liftzi. Minha dermatologista elogiou a densidade da minha pele no retorno."',
+  },
+  {
+    iniciais: 'TF',
+    nome: 'Thaiany F.',
+    detalhe: 'Fase Prevenção · uso há 30 dias',
+    avatarClasses: 'bg-stone-100 text-stone-800',
+    texto:
+      '"A sensação de lifting ao passar o stick é real e imediata. Passo antes do protetor e da maquiagem e meu rosto fica esticadinho e com viço sem ficar pegajoso nem oleoso. Não vivo mais sem!"',
+  },
+  {
+    iniciais: 'SC',
+    nome: 'Sandra C.',
+    detalhe: 'Fase Transformação · uso há 90 dias',
+    avatarClasses: 'bg-rose-100 text-rose-800',
+    texto:
+      '"Depois dos 55 e de um grande emagrecimento, eu já aceitava que a flacidez não tinha mais jeito. Três meses com o Kit Transformação e o meu rosto recuperou uma firmeza que eu não via há anos — me sinto outra mulher, com o contorno visivelmente mais sustentado."',
+  },
+]
 
 export function ResultadosEstudos() {
   return (
@@ -37,7 +78,7 @@ export function ResultadosEstudos() {
               Melhor definição do contorno
             </p>
             <span className="mt-2 inline-block text-[10px] text-stone-400">
-              linha mandibular nítida
+              linha de contorno nítida
             </span>
           </div>
 
@@ -66,6 +107,17 @@ export function ResultadosEstudos() {
           </div>
         </div>
 
+        {/* Citação da farmacêutica */}
+        <figure className="mb-14 rounded-2xl border border-stone-200 bg-stone-50/60 p-6 sm:p-10 text-center max-w-3xl mx-auto">
+          <Quote className="h-8 w-8 mx-auto text-amber-500 mb-4" aria-hidden="true" />
+          <blockquote className="text-base sm:text-lg text-stone-800 leading-relaxed font-medium italic">
+            “{CITACAO.texto}”
+          </blockquote>
+          <figcaption className="mt-4 text-xs sm:text-sm font-bold text-stone-500 uppercase tracking-wider">
+            — {CITACAO.autoria}
+          </figcaption>
+        </figure>
+
         {/* Depoimentos reais em estilo WhatsApp */}
         <div className="space-y-6">
           <div className="text-center">
@@ -77,94 +129,41 @@ export function ResultadosEstudos() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center">
-                    MB
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {DEPOIMENTOS.map((d) => (
+              <div
+                key={d.nome}
+                className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div
+                      className={`h-8 w-8 rounded-full font-bold text-xs flex items-center justify-center ${d.avatarClasses}`}
+                    >
+                      {d.iniciais}
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-stone-900">{d.nome}</p>
+                      <p className="text-[10px] text-stone-400">{d.detalhe}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs font-bold text-stone-900">Marta B.</p>
-                    <p className="text-[10px] text-stone-400">Fase Alerta · uso há 45 dias</p>
-                  </div>
-                </div>
-                <div className="flex text-amber-500">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-xs text-stone-600 leading-relaxed italic">
-                "Depois que perdi 12kg, fiquei muito incomodada com a papada e a bochecha 'caída'. O
-                stick virou meu vício de manhã e de noite. O contorno voltou a ficar desenhado,
-                parece mágica mas é pura consistência!"
-              </p>
-              <div className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
-                <CheckCircle className="h-3 w-3" />
-                Compra verificada WhatsApp
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center">
-                    RF
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-stone-900">Rafaela F.</p>
-                    <p className="text-[10px] text-stone-400">Fase Consolidação · uso há 60 dias</p>
+                  <div className="flex text-amber-500">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
+                    ))}
                   </div>
                 </div>
-                <div className="flex text-amber-500">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
-                  ))}
+                <p className="text-xs text-stone-600 leading-relaxed italic">{d.texto}</p>
+                <div className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
+                  <CheckCircle className="h-3 w-3" />
+                  Compra verificada
                 </div>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed italic">
-                "Estava quase marcando bioestimulador de colágeno injetável porque morria de medo de
-                agulha. Decidi dar uma chance ao kit 2 sticks da Liftzi. Minha dermatologista
-                elogiou a densidade da minha pele no retorno."
-              </p>
-              <div className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
-                <CheckCircle className="h-3 w-3" />
-                Compra verificada WhatsApp
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-full bg-stone-100 text-stone-800 font-bold text-xs flex items-center justify-center">
-                    TF
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-stone-900">Thaiany F.</p>
-                    <p className="text-[10px] text-stone-400">Fase Prevenção · uso há 30 dias</p>
-                  </div>
-                </div>
-                <div className="flex text-amber-500">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-xs text-stone-600 leading-relaxed italic">
-                "A sensação de lifting ao passar o stick é real e imediata. Passo antes do protetor
-                e da maquiagem e meu rosto fica esticadinho e com viço sem ficar pegajoso nem
-                oleoso. Não vivo mais sem!"
-              </p>
-              <div className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
-                <CheckCircle className="h-3 w-3" />
-                Compra verificada WhatsApp
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Faixa de garantia incondicional */}
+        {/* Faixa de garantia */}
         <div className="mt-12 rounded-2xl bg-stone-900 text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="h-14 w-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">

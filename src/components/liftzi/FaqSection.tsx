@@ -14,7 +14,7 @@ const FAQS = [
   {
     pergunta: 'Em quanto tempo começo a notar resultados na sustentação?',
     resposta:
-      'O efeito tensor mecânico é sentido logo nos primeiros minutos após deslizar o stick no rosto. A melhora cumulativa da densidade dérmica e o reposicionamento do contorno mandibular tornam-se visíveis entre 14 e 30 dias de uso disciplinado, 2 vezes ao dia.',
+      'O efeito tensor mecânico é sentido logo nos primeiros minutos após deslizar o stick no rosto. A melhora cumulativa da densidade dérmica e o reposicionamento do contorno tornam-se visíveis entre 14 e 30 dias de uso disciplinado, 2 vezes ao dia.',
   },
   {
     pergunta: 'O que significa o selo GLP-1 Friendly?',
@@ -32,7 +32,7 @@ const FAQS = [
       'Com certeza! A textura é soft-touch, rápida absorção e não oleosa. Aplique de manhã logo após lavar o rosto. Aguarde 1 minuto para absorção completa e prossiga normalmente com seu protetor solar e maquiagem.',
   },
   {
-    pergunta: 'Como funciona a garantia incondicional de 30 dias?',
+    pergunta: 'Como funciona a garantia de 30 dias?',
     resposta:
       'Confiamos tanto na eficácia da formulação que oferecemos 30 dias de uso sem risco. Se você seguir o ritual recomendado e achar que sua pele não ficou mais firme, com viço e sustentação, basta nos contatar pelo WhatsApp de suporte e reembolsamos seu investimento.',
   },

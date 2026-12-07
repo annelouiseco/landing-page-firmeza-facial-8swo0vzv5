@@ -55,11 +55,6 @@ export function Footer() {
                   Kits Promocionais
                 </a>
               </li>
-              <li>
-                <a href="#diagnostico" className="hover:text-white transition-colors">
-                  Diagnóstico Personalizado
-                </a>
-              </li>
             </ul>
           </div>
 
