@@ -80,18 +80,6 @@ export function Navbar() {
           </a>
         </div>
       </nav>
-
-      {/* Linha do cupom Firmeza — destaque em cor própria */}
-      <div className="bg-amber-300/90 text-amber-950 py-1.5 px-4 text-xs font-bold tracking-wide text-center">
-        <div className="container mx-auto flex items-center justify-center gap-1.5 flex-wrap">
-          <Tag className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>
-            CUPOM{' '}
-            <span className="underline decoration-amber-700/60 underline-offset-2">FIRMEZA</span>:
-            10% de desconto na sua primeira compra
-          </span>
-        </div>
-      </div>
     </header>
   )
 }

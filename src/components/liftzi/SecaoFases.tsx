@@ -1,5 +1,4 @@
 import { Check, Info } from 'lucide-react'
-import { VideoPlaceholder } from './VideoPlaceholder'
 import fotoPrevencao from '@/assets/25-0aab0.png'
 import fotoAlerta from '@/assets/35-2fdf5.png'
 
@@ -197,13 +196,17 @@ export function SecaoFases() {
           ))}
         </div>
 
-        {/* Espaço reservado para vídeo da Renata */}
+        {/* Vídeo da Renata (YouTube Shorts) */}
         <div className="mt-12 max-w-3xl mx-auto">
-          <VideoPlaceholder
-            title="Vídeo da Renata em breve"
-            subtitle="Espaço reservado para vídeo"
-            aspectRatio="video"
-          />
+          <div className="relative w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-900 shadow-xl aspect-video">
+            <iframe
+              src="https://www.youtube.com/embed/dnMaeXlg9zo"
+              title="Vídeo da Renata — ritual de firmeza LIFTZI"
+              className="absolute inset-0 h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
         </div>
 
         {/* Box explicativo de transição de fase */}
