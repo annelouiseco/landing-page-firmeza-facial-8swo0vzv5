@@ -23,7 +23,7 @@ export function Navbar() {
         className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6"
       >
         <a href="#hero" className="flex items-center gap-2 group">
-          <span className="text-2xl sm:text-3xl font-black tracking-tighter text-stone-900 group-hover:text-stone-700 transition-colors">
+          <span className="text-2xl sm:text-3xl tracking-tighter text-stone-900 group-hover:text-stone-700 transition-colors font-serif">
             LIFTZI
           </span>
           <span className="rounded-full bg-stone-200/70 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-700 uppercase">
