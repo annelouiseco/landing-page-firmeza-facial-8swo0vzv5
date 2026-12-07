@@ -10,7 +10,7 @@ const DEPOIMENTOS = [
   {
     iniciais: 'MB',
     nome: 'Marta B.',
-    detalhe: 'Fase Alerta · uso há 45 dias',
+    detalhe: 'Fase Consolidação · uso há 45 dias',
     avatarClasses: 'bg-emerald-100 text-emerald-800',
     texto:
       '"Depois que perdi 12kg, fiquei muito incomodada com a papada e a bochecha \'caída\'. O stick virou meu vício de manhã e de noite. O contorno voltou a ficar desenhado, parece mágica mas é pura consistência!"',
@@ -18,7 +18,7 @@ const DEPOIMENTOS = [
   {
     iniciais: 'RF',
     nome: 'Rafaela F.',
-    detalhe: 'Fase Consolidação · uso há 60 dias',
+    detalhe: 'Fase Alerta · uso há 60 dias',
     avatarClasses: 'bg-amber-100 text-amber-800',
     texto:
       '"Estava quase marcando bioestimulador de colágeno injetável porque morria de medo de agulha. Decidi dar uma chance ao kit 2 sticks da Liftzi. Minha dermatologista elogiou a densidade da minha pele no retorno."',

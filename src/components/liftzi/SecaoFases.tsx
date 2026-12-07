@@ -1,6 +1,8 @@
 import { Check, Info } from 'lucide-react'
 import fotoPrevencao from '@/assets/25-0aab0.png'
 import fotoAlerta from '@/assets/35-2fdf5.png'
+import fotoConsolidacao from '@/assets/45-b06e8.png'
+import fotoTransformacao from '@/assets/55-5e44b.png'
 
 interface FaseInfo {
   id: string
@@ -74,6 +76,7 @@ const FASES: FaseInfo[] = [
     acaoRecomendada:
       'Tratamento intensivo: 2x ao dia no rosto, pescoço e colo. Kit de 2 a 3 unidades.',
     tempoEstimado: 'Reestruturação dérmica perceptível com 30 a 60 dias de uso',
+    foto: fotoConsolidacao,
     fotoPlaceholderDesc:
       'Fase Consolidação (Referência Foto 4): Perda de sustentação em mandíbula, queixo e pescoço',
     avatarSeed: 365,
@@ -94,6 +97,7 @@ const FASES: FaseInfo[] = [
     acaoRecomendada:
       'Ritual contínuo manhã e noite. Aplicação firme em stick com drenagem linfática associada.',
     tempoEstimado: 'Transformação cumulativa a partir de 30 a 90 dias',
+    foto: fotoTransformacao,
     fotoPlaceholderDesc:
       'Fase Transformação (Referência Foto 3): Recuperação visível de firmeza e reposicionamento',
     avatarSeed: 492,
@@ -119,6 +123,23 @@ export function SecaoFases() {
           </p>
         </div>
 
+        {/* Vídeo da Renata (YouTube Shorts) */}
+        <div className="mb-14 max-w-3xl mx-auto">
+          <h3 className="text-lg sm:text-xl font-bold text-stone-900 text-center mb-4">
+            Vídeo da Renata: o ritual de firmeza na prática
+          </h3>
+          <div className="relative w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-900 shadow-xl aspect-video">
+            <iframe
+              src="https://www.youtube.com/embed/dnMaeXlg9zo"
+              title="Vídeo da Renata — ritual de firmeza LIFTZI"
+              className="absolute inset-0 h-full w-full"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </div>
+
         {/* Grade comparativa das 4 Fases */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {FASES.map((fase) => (
@@ -128,24 +149,26 @@ export function SecaoFases() {
             >
               <div className="space-y-4">
                 {/* Imagem de Referência Fotográfica de Antes / Depois */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100 border border-stone-200/70">
-                  <img
-                    src={
-                      fase.foto ??
-                      `https://img.usecurling.com/ppl/medium?gender=female&seed=${fase.avatarSeed}`
-                    }
-                    alt={`Referência da ${fase.nome} - perfil facial`}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    width={400}
-                    height={300}
-                    loading="lazy"
-                  />
-                  <div className="absolute top-2 left-2 rounded-md bg-stone-900/80 backdrop-blur-sm px-2 py-0.5 text-[11px] font-bold tracking-wider text-amber-300">
-                    FASE {fase.numero}
+                <div className="space-y-2">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100 border border-stone-200/70">
+                    <img
+                      src={
+                        fase.foto ??
+                        `https://img.usecurling.com/ppl/medium?gender=female&seed=${fase.avatarSeed}`
+                      }
+                      alt={`Referência da ${fase.nome} - perfil facial`}
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      width={400}
+                      height={300}
+                      loading="lazy"
+                    />
+                    <div className="absolute top-2 left-2 rounded-md bg-stone-900/80 backdrop-blur-sm px-2 py-0.5 text-[11px] font-bold tracking-wider text-amber-300">
+                      FASE {fase.numero}
+                    </div>
                   </div>
-                  <div className="absolute bottom-2 inset-x-2 rounded bg-black/60 backdrop-blur-sm px-2 py-1 text-[10px] text-stone-200 text-center truncate">
+                  <p className="text-[10px] text-stone-500 leading-snug">
                     {fase.fotoPlaceholderDesc}
-                  </div>
+                  </p>
                 </div>
 
                 {/* Título e Subtítulo */}
@@ -194,19 +217,6 @@ export function SecaoFases() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Vídeo da Renata (YouTube Shorts) */}
-        <div className="mt-12 max-w-3xl mx-auto">
-          <div className="relative w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-900 shadow-xl aspect-video">
-            <iframe
-              src="https://www.youtube.com/embed/dnMaeXlg9zo"
-              title="Vídeo da Renata — ritual de firmeza LIFTZI"
-              className="absolute inset-0 h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
         </div>
 
         {/* Box explicativo de transição de fase */}
