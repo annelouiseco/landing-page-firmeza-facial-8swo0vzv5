@@ -1,5 +1,6 @@
 import { ShieldCheck, MessageCircle, Mail, Instagram } from 'lucide-react'
 import { LIFTZI_CONFIG, getWhatsAppUrl } from '@/lib/constants'
+import logoLiftzi from '@/assets/liftzi-horizontal-010.5x-fd09d.png'
 
 export function Footer() {
   return (
@@ -9,7 +10,15 @@ export function Footer() {
           {/* Marca e Propósito */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-black text-white tracking-tighter">LIFTZI</span>
+              <span className="relative block h-10 w-[120px] overflow-hidden">
+                <img
+                  src={logoLiftzi}
+                  alt="LIFTZI"
+                  width={300}
+                  height={300}
+                  className="absolute left-1/2 top-1/2 h-[300px] w-[300px] max-w-none -translate-x-1/2 -translate-y-1/2"
+                />
+              </span>
               <span className="rounded-full bg-stone-800 px-2 py-0.5 text-[10px] font-semibold text-amber-300 uppercase">
                 Firmeza
               </span>

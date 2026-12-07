@@ -46,11 +46,11 @@ export function Hero() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 flex-shrink-0" />
-                <span>Hormone-safe e 100% hipoalergênico</span>
+                <span>Hormone-safe e hipoalergênico</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 flex-shrink-0" />
-                <span>Estímulo bioidêntico de colágeno e elastina</span>
+                <span>Auxilia a produção de colágeno e elastina</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 flex-shrink-0" />
@@ -81,9 +81,6 @@ export function Hero() {
             <div className="relative mx-auto max-w-md lg:max-w-none">
               {/* Bloco "Vídeo Oficial": Short da Renata em formato vertical 9:16, autoplay mudo em loop */}
               <div className="mx-auto w-full max-w-[300px]">
-                <p className="mb-3 text-center text-xs font-semibold uppercase tracking-widest text-stone-400">
-                  Vídeo Oficial
-                </p>
                 <div className="relative mx-auto w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-900 shadow-xl aspect-[9/16]">
                   <iframe
                     src="https://www.youtube.com/embed/dnMaeXlg9zo?autoplay=1&mute=1&loop=1&playlist=dnMaeXlg9zo&rel=0&modestbranding=1&playsinline=1"

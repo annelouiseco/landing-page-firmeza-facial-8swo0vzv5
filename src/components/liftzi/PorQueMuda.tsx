@@ -90,7 +90,8 @@ export function PorQueMuda() {
           <blockquote className="text-sm italic text-stone-300">
             “A flacidez após os 40 e a flacidez pós-emagrecimento têm origem parecida: perda de
             ancoragem. O segredo não é esticar com química agressiva e invasiva, mas devolver a
-            capacidade de sustentação tecidual com ativos biomiméticos.”
+            capacidade de sustentação tecidual com ativos potentes e com eficácia cientificamente
+            comprovada.”
           </blockquote>
           <figcaption className="mt-2 text-xs font-semibold text-amber-300 tracking-wider uppercase">
             — Anne Baseggio, farmacêutica LIFTZI

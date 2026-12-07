@@ -1,6 +1,7 @@
 import { Check, Sparkles, Truck, ShieldCheck } from 'lucide-react'
 import fotoKit1 from '@/assets/kit-1-b69be.png'
 import fotoKit2 from '@/assets/kit-2-62419.png'
+import fotoKit3 from '@/assets/kit-3-cad72.png'
 
 interface KitOption {
   id: string
@@ -101,6 +102,7 @@ const KITS: KitOption[] = [
     economia: 'Economia de R$ 141,00',
     recomendadoFase: 'Essencial para Fases 3 e 4 (Consolidação e Transformação)',
     checkoutUrl: 'https://pay.b4you.com.br/7mTS6jVG2R/3Steps',
+    foto: fotoKit3,
   },
 ]
 
@@ -133,7 +135,7 @@ export function KitsPrecos() {
             >
               {/* Badge de Destaque Superior */}
               {kit.destaque && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-stone-900 px-4 py-1 text-xs font-bold text-white uppercase tracking-wider shadow-md">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap rounded-full bg-stone-900 px-3 py-1 text-[10px] font-bold text-white uppercase tracking-wider shadow-md">
                   {kit.destaque}
                 </div>
               )}

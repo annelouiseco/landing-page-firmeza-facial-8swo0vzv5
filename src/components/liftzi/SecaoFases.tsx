@@ -49,7 +49,7 @@ const FASES: FaseInfo[] = [
       'O contorno facial perde nitidez nas fotos e selfies. O "bigode chinês" e as linhas de marionete começam a marcar mesmo em repouso.',
     indicadores: [
       'Bochechas parecem descer levemente ao se olhar no espelho',
-      'Perda visível da linha reta da mandíbula (início do jowl)',
+      'Perda visível da linha reta da mandíbula.',
       'Sensação de que o rosto parece cansado mesmo após boa noite de sono',
       'Perda de 5kg a 10kg ou faixa dos 42 aos 50 anos',
     ],
@@ -57,7 +57,7 @@ const FASES: FaseInfo[] = [
       'Uso 2x ao dia (manhã e noite). Movimentos ascendentes com o stick para reposicionamento visual.',
     tempoEstimado: 'Mudança visível de definição entre 14 e 21 dias',
     foto: fotoAlerta,
-    fotoPlaceholderDesc: 'Fase Alerta (Referência Foto 2): Flacidez moderada no contorno e maçãs',
+    fotoPlaceholderDesc: 'Fase Alerta: Flacidez moderada no contorno e maçãs',
     avatarSeed: 218,
   },
   {
@@ -77,8 +77,7 @@ const FASES: FaseInfo[] = [
       'Tratamento intensivo: 2x ao dia no rosto, pescoço e colo. Kit de 2 a 3 unidades.',
     tempoEstimado: 'Reestruturação dérmica perceptível com 30 a 60 dias de uso',
     foto: fotoConsolidacao,
-    fotoPlaceholderDesc:
-      'Fase Consolidação (Referência Foto 4): Perda de sustentação em mandíbula, queixo e pescoço',
+    fotoPlaceholderDesc: 'Fase Consolidação: Perda de sustentação em mandíbula, queixo e pescoço',
     avatarSeed: 365,
   },
   {
@@ -98,8 +97,7 @@ const FASES: FaseInfo[] = [
       'Ritual contínuo manhã e noite. Aplicação firme em stick com drenagem linfática associada.',
     tempoEstimado: 'Transformação cumulativa a partir de 30 a 90 dias',
     foto: fotoTransformacao,
-    fotoPlaceholderDesc:
-      'Fase Transformação (Referência Foto 3): Recuperação visível de firmeza e reposicionamento',
+    fotoPlaceholderDesc: 'Fase Transformação: Recuperação visível de firmeza e reposicionamento',
     avatarSeed: 492,
   },
 ]

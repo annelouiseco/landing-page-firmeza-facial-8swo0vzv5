@@ -6,7 +6,7 @@ import printThaiany from '@/assets/thaiany-felicio-e1110.png'
 
 const CITACAO = {
   texto:
-    'A flacidez após os 40 e a flacidez pós-emagrecimento têm origem parecida: perda de ancoragem. O segredo não é esticar com química agressiva e invasiva, mas devolver a capacidade de sustentação tecidual com ativos biomiméticos.',
+    'A flacidez após os 40 e a flacidez pós-emagrecimento têm origem parecida: perda de ancoragem. O segredo não é esticar com química agressiva e invasiva, mas devolver a capacidade de sustentação tecidual com ativos potentes e com eficácia cientificamente comprovada.',
   autoria: 'Anne Baseggio, farmacêutica LIFTZI',
 }
 

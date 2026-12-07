@@ -1,5 +1,6 @@
 import { MessageCircle, ShieldCheck, Tag } from 'lucide-react'
 import { getWhatsAppUrl } from '@/lib/constants'
+import logoLiftzi from '@/assets/liftzi-horizontal-010.5x-fd09d.png'
 
 export function Navbar() {
   return (
@@ -41,8 +42,14 @@ export function Navbar() {
         className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6"
       >
         <a href="#hero" className="flex items-center gap-2 group">
-          <span className="text-2xl sm:text-3xl tracking-tighter text-stone-900 group-hover:text-stone-700 transition-colors font-serif">
-            LIFTZI
+          <span className="relative block h-10 w-[120px] overflow-hidden group-hover:opacity-80 transition-opacity">
+            <img
+              src={logoLiftzi}
+              alt="LIFTZI"
+              width={300}
+              height={300}
+              className="absolute left-1/2 top-1/2 h-[300px] w-[300px] max-w-none -translate-x-1/2 -translate-y-1/2"
+            />
           </span>
           <span className="rounded-full bg-stone-200/70 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-700 uppercase">
             Firmeza
