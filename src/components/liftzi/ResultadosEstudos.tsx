@@ -1,4 +1,8 @@
 import { Star, CheckCircle, ShieldCheck, Quote } from 'lucide-react'
+import fotoMarta from '@/assets/marta-b-a1278.png'
+import fotoRafaela from '@/assets/rafaela-a4dfe.png'
+import printSandra from '@/assets/sandra-ribeiro-d6971.png'
+import printThaiany from '@/assets/thaiany-felicio-e1110.png'
 
 const CITACAO = {
   texto:
@@ -6,12 +10,23 @@ const CITACAO = {
   autoria: 'Anne Baseggio, farmacêutica LIFTZI',
 }
 
-const DEPOIMENTOS = [
+// `foto` é o print do WhatsApp da depoente; o avatar mostra só a foto de perfil recortada do print.
+const DEPOIMENTOS: Array<{
+  iniciais: string
+  nome: string
+  detalhe: string
+  avatarClasses: string
+  foto?: string
+  /** Print de WhatsApp enviado pela própria depoente — exibido como prova visual do relato. */
+  print?: string
+  texto: string
+}> = [
   {
     iniciais: 'MB',
     nome: 'Marta B.',
     detalhe: 'Fase Consolidação · uso há 45 dias',
     avatarClasses: 'bg-emerald-100 text-emerald-800',
+    foto: fotoMarta,
     texto:
       '"Depois que perdi 12kg, fiquei muito incomodada com a papada e a bochecha \'caída\'. O stick virou meu vício de manhã e de noite. O contorno voltou a ficar desenhado, parece mágica mas é pura consistência!"',
   },
@@ -20,24 +35,26 @@ const DEPOIMENTOS = [
     nome: 'Rafaela F.',
     detalhe: 'Fase Alerta · uso há 60 dias',
     avatarClasses: 'bg-amber-100 text-amber-800',
+    foto: fotoRafaela,
     texto:
       '"Estava quase marcando bioestimulador de colágeno injetável porque morria de medo de agulha. Decidi dar uma chance ao kit 2 sticks da Liftzi. Minha dermatologista elogiou a densidade da minha pele no retorno."',
   },
   {
     iniciais: 'TF',
-    nome: 'Thaiany F.',
+    nome: 'Thaiany Felicio',
     detalhe: 'Fase Prevenção · uso há 30 dias',
     avatarClasses: 'bg-stone-100 text-stone-800',
+    print: printThaiany,
     texto:
-      '"A sensação de lifting ao passar o stick é real e imediata. Passo antes do protetor e da maquiagem e meu rosto fica esticadinho e com viço sem ficar pegajoso nem oleoso. Não vivo mais sem!"',
+      '"O liftzi me salvou. Porque eu emagreci e o bigode chinês e o contorno estava caído, meu corpo está mais jovem e eu tenho mais disposição, mas meu rosto tinha envelhecido. Comprei o kit com 3, estou começando a usar o segundo. Quero agradecer vocês"',
   },
   {
-    iniciais: 'SC',
-    nome: 'Sandra C.',
+    iniciais: 'SR',
+    nome: 'Sandra Ribeiro',
     detalhe: 'Fase Transformação · uso há 90 dias',
     avatarClasses: 'bg-rose-100 text-rose-800',
-    texto:
-      '"Depois dos 55 e de um grande emagrecimento, eu já aceitava que a flacidez não tinha mais jeito. Três meses com o Kit Transformação e o meu rosto recuperou uma firmeza que eu não via há anos — me sinto outra mulher, com o contorno visivelmente mais sustentado."',
+    print: printSandra,
+    texto: '"Estou amando o meu produto. ❤️🎉"',
   },
 ]
 
@@ -137,11 +154,23 @@ export function ResultadosEstudos() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div
-                      className={`h-8 w-8 rounded-full font-bold text-xs flex items-center justify-center ${d.avatarClasses}`}
-                    >
-                      {d.iniciais}
-                    </div>
+                    {d.foto ? (
+                      // Recorte da foto de perfil no topo do print de WhatsApp (zoom e posição ajustáveis)
+                      <div className="relative h-8 w-8 flex-shrink-0 overflow-hidden rounded-full bg-stone-100">
+                        <img
+                          src={d.foto}
+                          alt={`Foto de perfil de ${d.nome}`}
+                          className="absolute max-w-none"
+                          style={{ width: '1060%', left: '-79%', top: '-13%' }}
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className={`h-8 w-8 rounded-full font-bold text-xs flex items-center justify-center ${d.avatarClasses}`}
+                      >
+                        {d.iniciais}
+                      </div>
+                    )}
                     <div>
                       <p className="text-xs font-bold text-stone-900">{d.nome}</p>
                       <p className="text-[10px] text-stone-400">{d.detalhe}</p>
@@ -153,7 +182,19 @@ export function ResultadosEstudos() {
                     ))}
                   </div>
                 </div>
-                <p className="text-xs text-stone-600 leading-relaxed italic">{d.texto}</p>
+                {d.print ? (
+                  // Prova visual: print de WhatsApp enviado pela depoente
+                  <img
+                    src={d.print}
+                    alt={`Print da conversa de WhatsApp de ${d.nome}`}
+                    width={460}
+                    height={300}
+                    loading="lazy"
+                    className="w-full rounded-lg border border-stone-200 bg-stone-50 object-contain"
+                  />
+                ) : (
+                  <p className="text-xs text-stone-600 leading-relaxed italic">{d.texto}</p>
+                )}
                 <div className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
                   <CheckCircle className="h-3 w-3" />
                   Compra verificada

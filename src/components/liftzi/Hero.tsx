@@ -1,5 +1,4 @@
 import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react'
-import { VideoPlaceholder } from './VideoPlaceholder'
 
 export function Hero() {
   return (
@@ -80,12 +79,16 @@ export function Hero() {
           {/* Coluna Visual: Card e Espaço para Vídeo */}
           <div className="lg:col-span-5 space-y-4">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Espaço pronto para vídeo principal na capa */}
-              <VideoPlaceholder
-                title="Ritual de Aplicação & Efeito Tensor"
-                subtitle="Veja como a fórmula atua na matriz de sustentação facial"
-                aspectRatio="video"
-              />
+              {/* Vídeo da Renata com reprodução automática (mudo, em loop) */}
+              <div className="relative w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-900 shadow-xl aspect-video">
+                <iframe
+                  src="https://www.youtube.com/embed/dnMaeXlg9zo?autoplay=1&mute=1&loop=1&playlist=dnMaeXlg9zo&rel=0&modestbranding=1"
+                  title="Ritual de Aplicação & Efeito Tensor — vídeo da Renata"
+                  className="absolute inset-0 h-full w-full"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
 
               {/* Card de destaque sobre o Stick */}
               <div className="mt-4 rounded-xl border border-stone-200 bg-white p-4 shadow-sm">

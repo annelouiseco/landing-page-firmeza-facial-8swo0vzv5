@@ -123,23 +123,6 @@ export function SecaoFases() {
           </p>
         </div>
 
-        {/* Vídeo da Renata (YouTube Shorts) */}
-        <div className="mb-14 max-w-3xl mx-auto">
-          <h3 className="text-lg sm:text-xl font-bold text-stone-900 text-center mb-4">
-            Vídeo da Renata: o ritual de firmeza na prática
-          </h3>
-          <div className="relative w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-900 shadow-xl aspect-video">
-            <iframe
-              src="https://www.youtube.com/embed/dnMaeXlg9zo"
-              title="Vídeo da Renata — ritual de firmeza LIFTZI"
-              className="absolute inset-0 h-full w-full"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
-        </div>
-
         {/* Grade comparativa das 4 Fases */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {FASES.map((fase) => (

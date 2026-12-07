@@ -1,4 +1,5 @@
 import { Check, Sparkles, Truck, ShieldCheck } from 'lucide-react'
+import fotoKit1 from '@/assets/kit-1-b69be.png'
 
 interface KitOption {
   id: string
@@ -14,6 +15,46 @@ interface KitOption {
   recomendadoFase: string
   isPopular?: boolean
   checkoutUrl: string
+  /** Foto do kit (produtos juntos). Sem foto, mostra o placeholder. */
+  foto?: string
+}
+
+// Espaço de foto grande do kit: troque o bloco `placeholder` pela `<img>` quando a foto chegar (campo `foto`).
+function FotoKit({ kit }: { kit: KitOption }) {
+  if (kit.foto) {
+    return (
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-stone-50 border border-stone-100">
+        <img
+          src={kit.foto}
+          alt={`${kit.titulo} — ${kit.sticks} ${kit.sticks === 1 ? 'stick' : 'sticks'} LIFTZI`}
+          width={640}
+          height={480}
+          loading="lazy"
+          className="h-full w-full object-contain"
+        />
+      </div>
+    )
+  }
+  return (
+    <div
+      role="img"
+      aria-label={`Foto do ${kit.titulo} em breve`}
+      className="relative flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-dashed border-stone-300 bg-gradient-to-br from-amber-50 via-stone-50 to-stone-100"
+    >
+      <div className="flex items-end justify-center gap-2" aria-hidden="true">
+        {Array.from({ length: kit.sticks }).map((_, i) => (
+          <div
+            key={i}
+            className="h-20 w-7 rounded-md bg-stone-800/85 shadow-md ring-1 ring-stone-900/10"
+          />
+        ))}
+      </div>
+      <span className="text-xs font-semibold text-stone-600">Foto do kit em breve</span>
+      <span className="absolute bottom-2 right-3 text-[10px] font-mono tracking-wider text-stone-400">
+        {kit.sticks} {kit.sticks === 1 ? 'stick' : 'sticks'}
+      </span>
+    </div>
+  )
 }
 
 const KITS: KitOption[] = [
@@ -28,6 +69,7 @@ const KITS: KitOption[] = [
     precoPorUnidade: 'R$ 197,00 / unidade',
     recomendadoFase: 'Ideal para Fase 1 (Prevenção) ou para conhecer a fórmula',
     checkoutUrl: 'https://pay.b4you.com.br/gf93pdDk3J/3Steps',
+    foto: fotoKit1,
   },
   {
     id: 'kit-2',
@@ -95,6 +137,9 @@ export function KitsPrecos() {
               )}
 
               <div className="space-y-5">
+                {/* Foto grande dos produtos do kit */}
+                <FotoKit kit={kit} />
+
                 {/* Cabeçalho do Kit */}
                 <div className="pt-2">
                   <div className="flex items-center justify-between">
